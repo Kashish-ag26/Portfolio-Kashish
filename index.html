@@ -195,7 +195,8 @@
           <ul class="d-flex tw-gap-205">
             <li>
               <a class="tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center text-heading tw-text-xl tw-rounded-md"
-                href="https://www.linkedin.com/in/kashish-agrawal-1472153a6/"><i class="ph-bold ph-linkedin-logo"></i></a>
+                href="https://www.linkedin.com/in/kashish-agrawal-1472153a6/"><i
+                  class="ph-bold ph-linkedin-logo"></i></a>
             </li>
             <li>
               <a class="tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center text-heading tw-text-xl tw-rounded-md"
@@ -504,7 +505,7 @@
                       <div>
                         <div>
                           <h2 class="service-three-title tw-text-15 text-white tw-mb-4">
-                            <a href="javascript:void(0);">AI & Full Stack Developer Intern — Aadvik Teklabs</a>
+                            <a href="javascript:void(0);">AI/ML Developer Intern — Aadvik Teklabs</a>
                           </h2>
                         </div>
                         <div class="portfolio-list portfolio-two-list">
@@ -515,9 +516,10 @@
                             </li>
                           </ul>
                           <p class="text-white-50 tw-text-lg">
-                            Built 3+ AI-powered web application modules using front-end, back-end, and cloud-native
-                            workflows. Optimized REST API integration, reducing application response time by 25%.
-                            Integrated 5+ API endpoints with user-facing interfaces.
+                            Developed 2+ ML models through preprocessing, training, validation, and testing across 25+
+                            scenarios.
+                            Improved model accuracy from 88% to 92% through feature engineering and hyperparameter
+                            tuning.
                           </p>
                         </div>
                       </div>
@@ -541,7 +543,7 @@
                       <div>
                         <div>
                           <h2 class="service-three-title tw-text-15 text-white tw-mb-4">
-                            <a href="javascript:void(0);">AI/ML Developer Intern — Ellipsonic</a>
+                            <a href="javascript:void(0);">AI & Full Stack Developer Intern — Ellipsonic</a>
                           </h2>
                         </div>
                         <div class="portfolio-list portfolio-two-list">
@@ -552,9 +554,10 @@
                             </li>
                           </ul>
                           <p class="text-white-50 tw-text-lg">
-                            Developed 2+ machine learning models using data preprocessing, training, validation, and
-                            evaluation pipelines. Improved model accuracy from 88% to 92% through feature engineering
-                            and hyperparameter tuning.
+                            Built 3+ AI-powered web modules and integrated 5+ API endpoints to improve scalability and
+                            data flow.
+                            Optimized REST API integration and backend processes, reducing application response time by
+                            25%.
                           </p>
                         </div>
                       </div>
@@ -1367,7 +1370,8 @@
                       <ul class="d-flex align-items-center tw-gap-1">
                         <li>
                           <a class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-600 hover-text-heading"
-                            href="https://www.linkedin.com/in/kashish-agrawal-1472153a6/"><i class="ph ph-linkedin-logo"></i></a>
+                            href="https://www.linkedin.com/in/kashish-agrawal-1472153a6/"><i
+                              class="ph ph-linkedin-logo"></i></a>
                         </li>
                         <li>
                           <a class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-600 hover-text-heading"
@@ -1386,26 +1390,30 @@
             <div class="col-xl-6 col-lg-6">
               <div class="footer-three-form" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
                 <form action="#">
+                  <input type="hidden" name="access_key" value="40ff311b-102f-4775-933a-6b7e51d023e4" />
+                  <input type="hidden" name="subject" value="New message from my portfolio website" />
+                  <input type="hidden" name="from_name" value="Portfolio Contact Form" />
+                  <input type="checkbox" name="botcheck" style="display:none" />
                   <div class="row">
                     <div class="col-xl-12">
                       <div class="position-relative tw-mb-7">
                         <input type="text"
                           class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
-                          placeholder="First Name" />
+                          placeholder="First Name" name="name" />
                       </div>
                     </div>
                     <div class="col-xl-12">
                       <div class="position-relative tw-mb-7">
                         <input type="email"
                           class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
-                          placeholder="Email Address" />
+                          placeholder="Email Address" name="email" />
                       </div>
                     </div>
                     <div class="col-xl-12">
                       <div class="position-relative tw-mb-7">
                         <textarea
                           class="form-control bg-transparent shadow-none tw-h-196-px tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-600 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
-                          placeholder="Message"></textarea>
+                          placeholder="Message" name="message"></textarea>
                       </div>
                     </div>
                     <div class="col-xl-12">
@@ -1528,6 +1536,66 @@
   <script src="assets/js/main.js"></script>
   <!-- cursor js -->
   <script src="assets/js/tw-cursor.js"></script>
+  <script>
+    (function () {
+      var form = document.querySelector(".footer-three-form form");
+      if (!form) return;
+      var btn = form.querySelector("button");
+      var original = btn.innerHTML;
+      var busy = false;
+      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      function dnsLookup(domain, type) {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 3000);
+        return fetch("https://dns.google/resolve?name=" + encodeURIComponent(domain) + "&type=" + type, { signal: ctrl.signal })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { clearTimeout(timer); return j; }, function (err) { clearTimeout(timer); throw err; });
+      }
+      // Resolves true if the email domain is known NOT to exist; false on any doubt or error.
+      function domainIsInvalid(email) {
+        var domain = email.split("@")[1];
+        return dnsLookup(domain, "MX").then(function (mx) {
+          if (mx.Status === 3) return true;
+          if (mx.Answer && mx.Answer.some(function (a) { return a.type === 15; })) return false;
+          return dnsLookup(domain, "A").then(function (a) {
+            if (a.Status === 3) return true;
+            return !(a.Answer && a.Answer.some(function (x) { return x.type === 1; }));
+          });
+        }).catch(function () { return false; });
+      }
+      function restoreLater() {
+        setTimeout(function () { btn.innerHTML = original; busy = false; }, 3000);
+      }
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (busy) return;
+        busy = true;
+        var email = (form.elements["email"].value || "").trim();
+        if (!emailRe.test(email)) {
+          btn.textContent = "Please enter a valid email";
+          restoreLater();
+          return;
+        }
+        domainIsInvalid(email).then(function (invalid) {
+          if (invalid) {
+            btn.textContent = "Please enter a valid email";
+            restoreLater();
+            return;
+          }
+          btn.textContent = "Sending...";
+          fetch("https://api.web3forms.com/submit", { method: "POST", body: new FormData(form) })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (d.success) { form.reset(); btn.textContent = "Message sent!"; }
+              else { btn.textContent = "Could not send, try again"; }
+            })
+            .catch(function () { btn.textContent = "Could not send, try again"; })
+            .then(restoreLater);
+        });
+      }, true);
+    })();
+  </script>
 </body>
 
 </html>
